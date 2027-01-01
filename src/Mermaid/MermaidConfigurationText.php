@@ -184,8 +184,9 @@ final class MermaidConfigurationText
             ++$this->indent;
         }
         $inside = null !== $this->blockIndent && ($this->blockHeader || $this->leading || $this->indent > $this->blockIndent);
-        if (!$inside) {
+        if (!$inside && null !== $this->blockIndent) {
             $this->blockIndent = null;
+            $this->boundary = true;
         }
 
         return $inside;

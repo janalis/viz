@@ -100,7 +100,7 @@ final class SequenceConfiguration
             // Scalar references retain their values. Collection references are
             // projected without traversal; the original definitions stay validated.
             // @mago-expect analysis:mixed-assignment -- The parsed document is narrowed to an object below.
-            $object = self::document(MermaidYamlScalars::preserveDates($yaml));
+            $object = MermaidYaml::decode(MermaidYamlScalars::preserveDates($yaml), self::document(...));
             if ($object instanceof \stdClass && null !== $marker) {
                 foreach (['alias', 'type'] as $key) {
                     // @mago-expect analysis:mixed-assignment -- Only string fields need restoration.

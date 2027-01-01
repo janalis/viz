@@ -56,7 +56,10 @@ final readonly class MermaidFrontMatter
         $yaml = \preg_replace('/^'.\preg_quote($indent, delimiter: '/').'/m', replacement: '', subject: $body) ?? $body;
         try {
             // @mago-expect analysis:mixed-assignment -- Decoded YAML is narrowed to a map below.
-            $object = Yaml::parse($yaml, flags: Yaml::PARSE_OBJECT_FOR_MAP | Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE | Yaml::PARSE_EXCEPTION_ON_ALIAS);
+            $object = MermaidYaml::decode($yaml, static fn (string $yaml): mixed => Yaml::parse(
+                $yaml,
+                flags: Yaml::PARSE_OBJECT_FOR_MAP | Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE | Yaml::PARSE_EXCEPTION_ON_ALIAS,
+            ));
         } catch (ParseException) {
             throw $opener->error('Invalid Mermaid YAML front matter');
         }

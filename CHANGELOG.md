@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Mermaid: metadata, front matter and directives holding a lone surrogate escape such as `"\uD800"` are drawn again with symfony/yaml 8.2.3, which refuses one.
+- Mermaid: a quoted key after a block scalar is read as quoted in a sequence participant's metadata, so one holding `: ` is no longer refused.
+
 ## 0.2.7 — 2026-11-23
 
 ### Added

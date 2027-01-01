@@ -68,7 +68,10 @@ final class AgentflowMetadata
     private static function mapping(string $yaml, MermaidStatement $statement): array
     {
         // @mago-expect analysis:mixed-assignment -- YAML is narrowed to a mapping below.
-        $value = Yaml::parse(MermaidYamlScalars::preserveDates($yaml), flags: Yaml::PARSE_OBJECT_FOR_MAP | Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE | Yaml::PARSE_EXCEPTION_ON_ALIAS);
+        $value = MermaidYaml::decode(MermaidYamlScalars::preserveDates($yaml), static fn (string $yaml): mixed => Yaml::parse(
+            $yaml,
+            flags: Yaml::PARSE_OBJECT_FOR_MAP | Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE | Yaml::PARSE_EXCEPTION_ON_ALIAS,
+        ));
         if (null === $value) {
             return [];
         }
