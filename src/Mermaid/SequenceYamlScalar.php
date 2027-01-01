@@ -232,7 +232,7 @@ final class SequenceYamlScalar
         }
         try {
             /** @var string $value A successfully decoded quoted scalar is always a string. */
-            $value = Inline::parse(\substr($yaml, $start, $end - $start), flags: Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE);
+            $value = MermaidYaml::decode(\substr($yaml, $start, $end - $start), static fn (string $yaml): mixed => Inline::parse($yaml, flags: Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE));
         } catch (ParseException) {
             throw $statement->error('Invalid sequence participant YAML configuration');
         }

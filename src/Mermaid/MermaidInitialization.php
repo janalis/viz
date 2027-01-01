@@ -100,7 +100,10 @@ final readonly class MermaidInitialization
         $text = 1 === \preg_match('/^\s*wrap\s*$/', $text) ? 'init: {wrap: true}' : $text;
         try {
             // @mago-expect analysis:mixed-assignment -- YAML is narrowed to the directive wrapper below.
-            $object = Yaml::parse('{'.$text.'}', flags: Yaml::PARSE_OBJECT_FOR_MAP | Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE | Yaml::PARSE_EXCEPTION_ON_ALIAS);
+            $object = MermaidYaml::decode('{'.$text.'}', static fn (string $yaml): mixed => Yaml::parse(
+                $yaml,
+                flags: Yaml::PARSE_OBJECT_FOR_MAP | Yaml::PARSE_EXCEPTION_ON_INVALID_TYPE | Yaml::PARSE_EXCEPTION_ON_ALIAS,
+            ));
         } catch (ParseException) {
             throw $statement->error('Invalid Mermaid initialization configuration');
         }

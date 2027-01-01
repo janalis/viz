@@ -6,6 +6,7 @@ namespace Janalis\Viz\Tests\Mermaid;
 
 use Janalis\Viz\Mermaid\MermaidText;
 use Janalis\Viz\Mermaid\MermaidUtf16;
+use Janalis\Viz\Mermaid\MermaidYaml;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
@@ -15,7 +16,7 @@ final class MermaidUtf16Test extends TestCase
     {
         $text = '"\\uD800'."\n\xED\xA0\x80\xED\xAF\xBF\xED\xB0\x80\xED\xBF\xBF😀";
         $quoted = MermaidUtf16::quote($text);
-        $this->assertSame(MermaidUtf16::pairs($text), Yaml::parse($quoted));
+        $this->assertSame(MermaidUtf16::pairs($text), MermaidYaml::decode($quoted, Yaml::parse(...)));
         $this->assertSame('""', MermaidUtf16::quote(''));
         $this->assertSame('"😀"', MermaidUtf16::quote("\xED\xA0\xBD\xED\xB8\x80"));
         $this->assertNotSame(MermaidUtf16::quote("\xED\xA0\x80"), MermaidUtf16::quote("\xED\xA0\x81"));
